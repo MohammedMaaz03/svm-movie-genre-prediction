@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard | Movie Predictor Pro</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;700&display=swap');
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0; height: 100vh;
+            background: linear-gradient(rgba(255,255,255,0.7), rgba(255,255,255,0.7)), 
+                        url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover; display: flex; align-items: center; justify-content: center;
+        }
+        .glass {
+            background: rgba(15, 23, 42, 0.95); backdrop-filter: blur(10px);
+            padding: 50px; border-radius: 25px; text-align: center; color: white;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4); width: 400px;
+        }
+        .btn {
+            display: block; padding: 15px; margin: 10px 0; border-radius: 12px;
+            text-decoration: none; font-weight: 600; transition: 0.3s;
+        }
+        .btn-main { background: white; color: #0f172a; }
+        .btn-exit { color: #ef4444; border: 1px solid #ef4444; }
+        h1 { margin-bottom: 5px; }
+        p { color: #94a3b8; margin-bottom: 30px; }
+    </style>
+</head>
+<body>
+    <div class="glass">
+        <i class="fas fa-clapperboard" style="font-size: 3rem; color: #3b82f6;"></i>
+        <h1>Hi, {{ request.user.username }}</h1>
+        <p>Ready to analyze the next big hit?</p>
+        <a href="{% url 'predict' %}" class="btn btn-main">Open Predictor</a>
+        <a href="{% url 'logout' %}" class="btn btn-exit">Logout</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,203 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOVIE RATING PREDICTOR</title>
+    
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@200;400;700&display=swap');
+        
+        :root {
+            --primary-blue: #2E97FF;
+            --glass-bg: rgba(0, 0, 0, 0.6); /* Darker glass for better contrast against brighter BG */
+        }
+
+        body { 
+            font-family: 'Outfit', sans-serif; 
+            margin: 0; 
+            padding: 80px 20px;
+            color: white; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            min-height: 100vh;
+            
+            /* --- UPDATED BACKGROUND: LIGHTER OVERLAY + NEW IMAGE --- */
+            background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.4)), 
+                        url('https://images.unsplash.com/photo-1440404653325-ab127d49abc1?q=80&w=1920&auto=format&fit=crop');
+            
+            background-size: cover; 
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-color: #000;
+
+            /* Ensure visibility */
+            opacity: 1 !important; 
+        }
+
+        /* Nav & Layout */
+        .header-nav { position: fixed; top: 0; right: 0; width: 100%; display: flex; justify-content: flex-end; padding: 25px 40px; z-index: 1000; }
+        .logout-btn { background: rgba(255, 255, 255, 0.15); border: 1px solid rgba(255, 255, 255, 0.4); color: white; padding: 10px 25px; border-radius: 50px; text-decoration: none; font-weight: 700; backdrop-filter: blur(10px); transition: 0.3s; }
+        .logout-btn:hover { background: var(--primary-blue); border-color: var(--primary-blue); }
+
+        .container { 
+            width: 100%; 
+            max-width: 550px; 
+            background: var(--glass-bg); 
+            padding: 45px; 
+            border-radius: 20px; 
+            border: 1px solid rgba(255, 255, 255, 0.1); 
+            backdrop-filter: blur(20px); 
+            box-shadow: 0 25px 50px rgba(0,0,0,0.6);
+        }
+
+        h1 { text-align: center; margin-bottom: 40px; font-weight: 400; text-transform: uppercase; letter-spacing: 2px; }
+        h1 b { color: var(--primary-blue); text-shadow: 0 0 15px rgba(46, 151, 255, 0.5); }
+
+        /* Form Styling */
+        .input-group { margin-bottom: 22px; display: flex; flex-direction: column; }
+        label { font-size: 0.75rem; color: var(--primary-blue); text-transform: uppercase; margin-bottom: 8px; font-weight: bold; }
+        
+        input { 
+            background: rgba(0, 0, 0, 0.7); 
+            border: 1px solid rgba(255, 255, 255, 0.2); 
+            padding: 14px; 
+            color: white; 
+            border-radius: 10px; 
+            font-size: 1rem;
+            outline: none; 
+            transition: 0.3s;
+        }
+        input:focus { border-color: var(--primary-blue); background: #000; }
+
+        .btn-predict { 
+            width: 100%; 
+            padding: 18px; 
+            background: var(--primary-blue); 
+            color: white; 
+            border: none; 
+            border-radius: 12px; 
+            font-weight: 800; 
+            cursor: pointer; 
+            text-transform: uppercase;
+            margin-top: 10px;
+            transition: 0.4s ease;
+        }
+        .btn-predict:hover { transform: scale(1.02); box-shadow: 0 0 20px rgba(46, 151, 255, 0.4); }
+
+        /* Select2 Dark Overrides */
+        .select2-container--default .select2-selection--single { 
+            background-color: rgba(0, 0, 0, 0.7) !important; 
+            border: 1px solid rgba(255, 255, 255, 0.2) !important; 
+            height: 50px !important; 
+            border-radius: 10px !important; 
+        }
+        .select2-container--default .select2-selection--single .select2-selection__rendered { color: white !important; line-height: 50px !important; padding-left: 15px !important; }
+        .select2-dropdown { background-color: #111 !important; border: 1px solid var(--primary-blue) !important; color: white !important; }
+        .select2-results__option { background-color: #111 !important; color: #ccc !important; }
+        .select2-results__option--highlighted[aria-selected] { background-color: var(--primary-blue) !important; color: white !important; }
+
+        /* Results Area */
+        .result-area { 
+            margin-top: 60px; 
+            width: 100%; 
+            max-width: 550px; 
+            text-align: center; 
+            background: rgba(10, 10, 10, 0.9); 
+            border-radius: 30px; 
+            padding: 50px; 
+            border-top: 10px solid var(--primary-blue); 
+            backdrop-filter: blur(15px);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.8);
+        }
+
+        .poster-wrapper { 
+            width: 220px; 
+            height: 320px; 
+            margin: 0 auto 30px; 
+            border-radius: 15px; 
+            overflow: hidden; 
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6); 
+        }
+        .poster-wrapper img { width: 100%; height: 100%; object-fit: cover; }
+    </style>
+</head>
+<body>
+    <div class="header-nav"><a href="{% url 'logout' %}" class="logout-btn">LOGOUT</a></div>
+
+    <div class="container">
+        <h1>MOVIE RATING <b>PREDICTOR</b></h1>
+        
+        <form method="POST" action="{% url 'predict' %}#result">
+            {% csrf_token %}
+            
+            <div class="input-group"><label>Movie Title</label><input type="text" name="title" required></div>
+            
+            <div class="input-group"><label>Director</label>
+                <select name="director" class="search-select">{% for d in directors %}<option value="{{ d }}">{{ d }}</option>{% endfor %}</select>
+            </div>
+
+            <div class="input-group"><label>Genre</label>
+                <select name="genre" class="search-select">{% for g in genres %}<option value="{{ g }}">{{ g }}</option>{% endfor %}</select>
+            </div>
+
+            <div class="input-group"><label>Language</label>
+                <select name="language" class="search-select">{% for l in languages %}<option value="{{ l }}">{{ l }}</option>{% endfor %}</select>
+            </div>
+
+            <div class="input-group"><label>Brief Description</label>
+                <select name="description" class="search-select">{% for desc in descriptions %}<option value="{{ desc }}">{{ desc|truncatechars:70 }}</option>{% endfor %}</select>
+            </div>
+
+            <div class="input-group"><label>Runtime (Min)</label><input type="number" name="runtime" required></div>
+            <div class="input-group"><label>Watches</label><input type="number" name="watches" required></div>
+            <div class="input-group"><label>Likes</label><input type="number" name="likes" required></div>
+            <div class="input-group"><label>Fans</label><input type="number" name="fans" required></div>
+            <div class="input-group"><label>Total Ratings</label><input type="number" name="total_ratings" required></div>
+
+            <button type="submit" class="btn-predict">RUN ML ANALYSIS</button>
+        </form>
+    </div>
+
+    {% if prediction %}
+    <div id="result" class="result-area">
+        <div class="poster-wrapper">
+            <img src="{{ poster_url }}" alt="Poster" onerror="this.src='https://via.placeholder.com/220x320?text=NO+IMAGE'">
+        </div>
+        
+        <div style="margin-bottom: 25px;">
+            {% for i in stars %}<i class="fas fa-star" style="color: #ffcc00; font-size: 1.8rem;"></i>{% endfor %}
+            <span style="font-weight: 700; font-size: 2rem; margin-left: 15px; color: var(--primary-blue);">{{ accuracy }}%</span>
+        </div>
+
+        <h2 style="color: {{ result_color }}; margin-bottom: 30px; font-size: 2.5rem; text-transform: uppercase;">{{ prediction }}</h2>
+        
+        <a href="/export_pdf/?movie={{ movie_name }}&pred={{ prediction }}&conf={{ accuracy }}&img={{ poster_pdf }}&genre={{ genre }}&lang={{ language }}&desc={{ description }}&runtime={{ runtime }}&watches={{ watches }}&likes={{ likes }}&fans={{ fans }}&ratings={{ total_ratings }}" 
+           style="background: var(--primary-blue); color: white; text-decoration: none; font-weight: 800; padding: 18px 45px; border-radius: 50px; display: inline-block;">
+            DOWNLOAD REPORT
+        </a>
+    </div>
+    {% endif %}
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <script>
+        $(document).ready(function() { 
+            $('.search-select').select2({ width: '100%' }); 
+            
+            // Auto-scroll to prediction
+            if ($('#result').length) {
+                $('html, body').animate({
+                    scrollTop: $("#result").offset().top - 40
+                }, 800);
+            }
+        });
+    </script>
+</body>
+</html>

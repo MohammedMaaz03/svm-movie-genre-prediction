@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Signup | CINE-METRIC HUB</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@200;400;700&display=swap');
+        
+        body { 
+            font-family: 'Outfit', sans-serif; 
+            margin: 0; 
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1920&q=80'); 
+            background-size: cover; 
+            background-position: center;
+            height: 100vh;
+            display: flex; 
+            align-items: center; 
+            justify-content: center;
+        }
+
+        .signup-card { 
+            width: 100%; 
+            max-width: 450px; 
+            background: rgba(255, 255, 255, 0.08); 
+            padding: 40px; 
+            border-radius: 30px; 
+            border: 1px solid rgba(255, 255, 255, 0.2); 
+            backdrop-filter: blur(20px); 
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+        }
+
+        h2 { text-align: center; color: white; margin-bottom: 30px; text-transform: uppercase; letter-spacing: 1px; }
+        h2 span { color: #2E97FF; }
+
+        .input-group { margin-bottom: 20px; }
+        input { 
+            width: 100%; 
+            background: rgba(0, 0, 0, 0.3); 
+            border: 1px solid rgba(255, 255, 255, 0.2); 
+            padding: 14px 20px; 
+            color: white; 
+            border-radius: 12px; 
+            outline: none; 
+            box-sizing: border-box;
+        }
+        input:focus { border-color: #2E97FF; background: rgba(0, 0, 0, 0.5); }
+
+        .btn-signup { 
+            width: 100%; 
+            padding: 16px; 
+            background: #2E97FF; 
+            color: white; 
+            border: none; 
+            border-radius: 12px; 
+            font-weight: 800; 
+            cursor: pointer; 
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+        .btn-signup:hover { background: #1a7fdf; transform: scale(1.02); }
+
+        .login-link { text-align: center; margin-top: 25px; font-size: 0.9rem; color: #eee; }
+        .login-link a { color: #2E97FF; text-decoration: none; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="signup-card">
+        <h2>CREATE <span>ACCOUNT</span></h2>
+        <form method="POST">
+            {% csrf_token %}
+            <div class="input-group"><input type="text" name="username" placeholder="Username" required></div>
+            <div class="input-group"><input type="email" name="email" placeholder="Email Address" required></div>
+            <div class="input-group"><input type="password" name="password1" placeholder="Create Password" required></div>
+            <div class="input-group"><input type="password" name="password2" placeholder="Confirm Password" required></div>
+            <button type="submit" class="btn-signup">REGISTER WITH STUDIO</button>
+        </form>
+        <div class="login-link">ALREADY A MEMBER? <a href="{% url 'login' %}">SIGN IN</a></div>
+    </div>
+</body>
+</html>

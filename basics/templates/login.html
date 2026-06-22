@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login | SVM Cinema AI</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@200;400;700&display=swap');
+        
+        body { 
+            font-family: 'Outfit', sans-serif; 
+            margin: 0; 
+            /* Lightened overlay to show background theater image clearly */
+            background: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)), url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1920&q=80'); 
+            background-size: cover; 
+            background-position: center;
+            background-attachment: fixed; 
+            height: 100vh;
+            display: flex; 
+            align-items: center; 
+            justify-content: center;
+        }
+
+        .login-card { 
+            width: 100%; 
+            max-width: 420px; 
+            /* Highly translucent glass effect */
+            background: rgba(255, 255, 255, 0.08); 
+            padding: 50px; 
+            border-radius: 30px; 
+            border: 1px solid rgba(255, 255, 255, 0.2); 
+            backdrop-filter: blur(25px); 
+            box-shadow: 0 25px 50px rgba(0,0,0,0.4);
+            text-align: center;
+        }
+
+        h2 { font-weight: 700; color: white; margin-bottom: 35px; letter-spacing: 2px; }
+        h2 span { color: #FFD700; text-shadow: 0 0 10px rgba(255, 215, 0, 0.3); }
+
+        .input-box { margin-bottom: 25px; position: relative; }
+        .input-box i { position: absolute; left: 18px; top: 16px; color: #FFD700; }
+        
+        input { 
+            width: 100%;
+            background: rgba(0, 0, 0, 0.3); 
+            border: 1px solid rgba(255, 255, 255, 0.2); 
+            padding: 15px 15px 15px 48px; 
+            color: white; 
+            border-radius: 12px; 
+            outline: none; 
+            box-sizing: border-box;
+            transition: 0.3s; 
+        }
+        input:focus { border-color: #FFD700; background: rgba(0, 0, 0, 0.5); }
+
+        .btn-login { 
+            width: 100%; 
+            padding: 18px; 
+            background: #FFD700; 
+            color: #000; 
+            border: none; 
+            border-radius: 12px; 
+            font-weight: 800; 
+            cursor: pointer; 
+            text-transform: uppercase; 
+            transition: 0.4s;
+            margin-top: 15px;
+        }
+        .btn-login:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(255, 215, 0, 0.4); background: #fcd000; }
+
+        .footer-links { margin-top: 30px; font-size: 0.9rem; color: #eee; }
+        .footer-links a { color: #FFD700; text-decoration: none; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="login-card">
+        <h2>SVM <span>PORTAL</span></h2>
+        <form method="POST">
+            {% csrf_token %}
+            <div class="input-box">
+                <i class="fas fa-user"></i>
+                <input type="text" name="username" placeholder="Username" required>
+            </div>
+            <div class="input-box">
+                <i class="fas fa-lock"></i>
+                <input type="password" name="pass" placeholder="Password" required>
+            </div>
+            <button type="submit" class="btn-login">ROLL CAMERA ACTION!</button>
+        </form>
+        <div class="footer-links">
+            NEW USER? <a href="{% url 'signup' %}">REQUEST ACCESS</a>
+        </div>
+    </div>
+</body>
+</html>
